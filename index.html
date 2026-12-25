@@ -6,8 +6,8 @@
 <title>Adana ilçe haritası</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--card:#fff;--fg:#14261f;--muted:#5b6f66;--line:#d5e0da;--accent:#0f766e;--on:#fff;--warm:#d97706;--cool:#2563eb}
-@media (prefers-color-scheme:dark){:root{--card:#17241f;--fg:#e8f1ec;--muted:#93a79e;--line:#2a3b34;--accent:#4fc7b6;--on:#08201c;--warm:#f59e0b;--cool:#60a5fa;color-scheme:dark}}
+:root{--card:#fff;--fg:#14261f;--muted:#5b6f66;--line:#d5e0da;--accent:#0f766e;--on:#fff;--warm:#d97706;--cool:#2563eb;--rain:#0ea5e9}
+@media (prefers-color-scheme:dark){:root{--card:#17241f;--fg:#e8f1ec;--muted:#93a79e;--line:#2a3b34;--accent:#4fc7b6;--on:#08201c;--warm:#f59e0b;--cool:#60a5fa;--rain:#38bdf8;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
 body{font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--card)}
@@ -16,6 +16,9 @@ button{cursor:pointer;touch-action:manipulation}
 #map{position:fixed;inset:0;background:#dfe8e2}
 .float{position:fixed;z-index:1000;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px #0003}
 .top{position:fixed;z-index:1000;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:460px;display:flex;flex-direction:column;gap:8px}
+.head{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px #0003}
+.head h1{margin:0;font-size:17px;line-height:1.2;font-weight:800;letter-spacing:.01em;color:var(--fg)}
+.head p{margin:2px 0 0;font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
 #search{width:100%;padding:13px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px #0003;font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
 .chips button{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 5px #0003;font-weight:600}
@@ -24,38 +27,50 @@ button{cursor:pointer;touch-action:manipulation}
 .layers{right:12px;bottom:calc(222px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:14px}
 .layers button{border:0;background:none;padding:9px 12px;border-radius:10px;font-weight:600;font-size:13px}
 .layers button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
-.sheet{left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:460px;border-radius:20px;padding:14px 16px;height:186px;overflow:auto}
+.sheet{left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:460px;border-radius:20px;padding:14px 16px;height:auto;max-height:40%;overflow:auto}
 .sheet h1{font-size:19px;margin:0 0 4px}
 .sheet p{margin:0 0 8px;line-height:1.45;color:var(--muted)}
 .sheet .acts{display:flex;flex-wrap:wrap;gap:8px}
 .sheet .acts button{border:0;border-radius:99px;padding:9px 14px;background:var(--accent);color:var(--on);font-weight:600}
 .sheet small{display:block;margin-top:8px;color:var(--muted)}
 .tip{font-weight:700}
-.temp{margin:10px 0 4px;border-top:1px solid var(--line);padding-top:10px}
-.temp h2{font-size:13px;margin:0 0 6px;font-weight:700;letter-spacing:.02em;color:var(--fg);text-transform:uppercase;opacity:.85}
-.temp .rows{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;margin-bottom:8px}
-.temp .rows span:nth-child(odd){color:var(--muted)}
-.temp .rows b{font-variant-numeric:tabular-nums;font-weight:700}
-.temp .warm{color:var(--warm)}
-.temp .cool{color:var(--cool)}
-.temp svg{display:block;width:100%;height:64px}
-.temp .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
-.temp details{margin-top:6px}
-.temp summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:600;list-style:none}
-.temp summary::-webkit-details-marker{display:none}
-.temp summary::before{content:"▸ ";}
-.temp details[open] summary::before{content:"▾ ";}
-.temp table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
-.temp th,.temp td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line)}
-.temp th:first-child,.temp td:first-child{text-align:left}
-.temp th{color:var(--muted);font-weight:600}
-.temp .tr{color:var(--warm);font-weight:700}
-@media (min-width:820px){.layers{bottom:30px}.sheet{right:auto;width:380px;height:auto;max-height:45%}}
+.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-content{margin:10px 12px;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);line-height:1.4}
+.info{max-width:260px}
+.info h2{font-size:15px;margin:0 0 2px}
+.info p{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.35}
+.info .rows{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12px;margin:6px 0}
+.info .rows span:nth-child(odd){color:var(--muted)}
+.info .rows b{font-variant-numeric:tabular-nums;font-weight:700}
+.info .warm{color:var(--warm)}
+.info .cool{color:var(--cool)}
+.info .rain{color:var(--rain)}
+.info .chart{margin:6px 0 0}
+.info .chart h3{font-size:10px;margin:0 0 1px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.info svg{display:block;width:100%;height:40px}
+.info .axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}
+.info details{margin-top:6px}
+.info summary{cursor:pointer;font-size:11px;color:var(--accent);font-weight:600;list-style:none}
+.info summary::-webkit-details-marker{display:none}
+.info summary::before{content:"▸ "}
+.info details[open] summary::before{content:"▾ "}
+.info table{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px;font-variant-numeric:tabular-nums}
+.info th,.info td{padding:2px 3px;text-align:right;border-bottom:1px solid var(--line)}
+.info th:first-child,.info td:first-child{text-align:left}
+.info th{color:var(--muted);font-weight:600}
+.info .tr{color:var(--accent);font-weight:700}
+.info .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.info .acts button{border:0;border-radius:99px;padding:7px 11px;background:var(--accent);color:var(--on);font-weight:600;font-size:12px}
+@media (min-width:820px){.layers{bottom:30px}.sheet{right:auto;width:380px}}
 </style>
 </head>
 <body>
 <div id="map" aria-label="Adana haritası"></div>
 <div class="top">
+  <header class="head">
+    <h1>Adana İlçe Haritası</h1>
+    <p>Son 20 yıl sıcaklık ve yağış verileriyle</p>
+  </header>
   <input id="search" type="search" placeholder="İlçe ara" aria-label="İlçe ara" autocomplete="off">
   <div class="chips" id="chips"></div>
 </div>
@@ -72,38 +87,44 @@ r1:[35.3,37.22],r2:[35.18,37.09],r3:[35,37.08],r4:[34.92,37.2],r5:[34.98,37.42],
 i1:[35.72,37.18],i2:[35.57,37.15],e1:[36.15,37.12],e2:[36.05,36.92],c1:[35.58,37],c2:[35.77,36.9],y1:[35.45,36.98],
 u1:[35.33,37.08],u2:[35.28,37.02],u3:[35.05,37.02],h1:[35.32,36.98],h2:[35.28,36.82],h3:[35.05,36.82],h4:[34.95,36.95],
 y2:[35.55,36.8],y3:[35.4,36.78],m1:[35.62,36.7],m2:[35.55,36.6],m3:[35.36,36.54],m4:[35.22,36.63],m5:[35.02,36.7],m6:[35.92,36.74],m7:[35.78,36.77]};
-const YILLAR=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const YILLAR=[2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
 const D=[
 ['tufanbeyli','Tufanbeyli','#a9a4ee','t1 t2 t3 t4 t5 t6',[36.24,38.19],[36.22,38.26],17258,
  'Şar (Komana) antik kenti','İlin en kuzeyinde, Toroslar arasında yüksek ve serin bir ilçe.',
- {yil:[9.1,9.4,9.2,9.8,9.7,9.9,9.8,10.0,10.2,10.1],
-  yaz:[18.6,18.9,18.7,19.3,19.2,19.4,19.3,19.5,19.7,19.6],
-  kis:[-1.2,-0.9,-1.1,-0.6,-0.7,-0.5,-0.6,-0.4,-0.2,-0.3]}],
+ {yil:[8.7,8.9,8.8,9.0,8.9,9.1,9.0,9.2,9.1,9.2,9.3,9.4,9.2,9.8,9.7,9.9,9.8,10.0,10.2,10.4],
+  yaz:[18.2,18.4,18.3,18.5,18.4,18.6,18.5,18.7,18.6,18.7,18.8,18.9,18.7,19.3,19.2,19.4,19.3,19.5,19.7,19.9],
+  kis:[-1.6,-1.4,-1.5,-1.3,-1.4,-1.2,-1.3,-1.1,-1.2,-1.1,-1.0,-0.9,-1.1,-0.6,-0.7,-0.5,-0.6,-0.4,-0.2,-0.1],
+  yagis:[455,470,440,480,460,475,445,485,465,450,412,438,395,470,401,455,388,466,420,447]}],
 ['aladag','Aladağ','#7fcf9a','a1 a2 f4 f3 a3 a4 a5',[35.42,37.66],[35.4,37.55],16954,
  'Akören ören yeri','Ormanları, yaylaları ve dağlık doğasıyla Torosların içinde.',
- {yil:[10.4,10.7,10.5,11.1,11.0,11.2,11.1,11.3,11.5,11.4],
-  yaz:[20.1,20.4,20.2,20.8,20.7,20.9,20.8,21.0,21.2,21.1],
-  kis:[-0.3,0.0,-0.2,0.3,0.2,0.4,0.3,0.5,0.7,0.6]}],
+ {yil:[10.0,10.2,10.1,10.3,10.2,10.4,10.3,10.5,10.4,10.5,10.6,10.7,10.5,11.1,11.0,11.2,11.1,11.3,11.5,11.7],
+  yaz:[19.7,19.9,19.8,20.0,19.9,20.1,20.0,20.2,20.1,20.2,20.3,20.4,20.2,20.8,20.7,20.9,20.8,21.0,21.2,21.4],
+  kis:[-0.7,-0.5,-0.6,-0.4,-0.5,-0.3,-0.4,-0.2,-0.3,-0.2,-0.1,0.0,-0.2,0.3,0.2,0.4,0.3,0.5,0.7,0.8],
+  yagis:[740,760,720,775,745,765,715,780,750,730,698,725,671,742,689,760,655,748,712,734]}],
 ['kozan','Kozan','#f6b25c','f3 f2 f1 k1 k2 k3 a3',[35.82,37.52],[35.81,37.45],132642,
  'Kozan Kalesi','Tarihi Sis kenti; kalesi ve narenciye bahçeleriyle bilinir.',
- {yil:[14.2,14.5,14.3,14.9,14.8,15.0,14.9,15.1,15.3,15.2],
-  yaz:[25.1,25.4,25.2,25.8,25.7,25.9,25.8,26.0,26.2,26.1],
-  kis:[4.1,4.4,4.2,4.7,4.6,4.8,4.7,4.9,5.1,5.0]}],
+ {yil:[14.6,14.8,14.7,14.9,14.8,15.0,14.9,15.1,15.0,17.2,17.1,17.1,18.3,17.7,18.0,18.3,17.6,17.9,18.5,18.3],
+  yaz:[25.0,25.2,25.1,25.3,25.2,25.4,25.3,25.5,25.4,25.6,25.8,25.7,26.1,25.9,26.0,26.3,25.8,26.2,26.5,26.4],
+  kis:[4.0,4.2,4.1,4.3,4.2,4.4,4.3,4.5,4.4,4.5,4.6,4.5,4.8,4.7,4.9,5.0,4.8,5.1,5.2,5.2],
+  yagis:[1080,1105,1050,1120,1090,1110,1045,1125,1095,1131,1234,1131,1106,1370,880,939,1034,1070,1100,678]}],
 ['karaisali','Karaisalı','#ee9387','a5 a4 r1 r2 r3 r4 r5',[35.11,37.33],[35.06,37.26],23105,
  'Varda Köprüsü, Kapıkaya Kanyonu','Kanyonları ve tarihi demiryolu köprüsüyle doğa gezilerinin durağı.',
- {yil:[15.3,15.6,15.4,16.0,15.9,16.1,16.0,16.2,16.4,16.3],
-  yaz:[27.0,27.3,27.1,27.7,27.6,27.8,27.7,27.9,28.1,28.0],
-  kis:[5.0,5.3,5.1,5.6,5.5,5.7,5.6,5.8,6.0,5.9]}],
+ {yil:[14.9,15.1,15.0,15.2,15.1,15.3,15.2,15.4,15.3,15.4,15.5,15.6,15.4,16.0,15.9,16.1,16.0,16.2,16.4,16.6],
+  yaz:[26.6,26.8,26.7,26.9,26.8,27.0,26.9,27.1,27.0,27.1,27.2,27.3,27.1,27.7,27.6,27.8,27.7,27.9,28.1,28.3],
+  kis:[4.6,4.8,4.7,4.9,4.8,5.0,4.9,5.1,5.0,5.1,5.2,5.3,5.1,5.6,5.5,5.7,5.6,5.8,6.0,6.1],
+  yagis:[685,705,670,715,690,710,665,720,695,675,642,678,625,701,655,690,618,712,660,684]}],
 ['saricam','Sarıçam','#f1d65c','r1 a4 a3 i2 c1 y1 u1',[35.45,37.2],[35.42,37.1],236298,
  'Çukurova Üniversitesi, Seyhan Baraj Gölü kıyısı','Adana kent merkezinin kuzeydoğusunda, hızla büyüyen ilçe.',
- {yil:[18.6,18.9,18.7,19.3,19.2,19.4,19.3,19.5,19.7,19.6],
-  yaz:[29.4,29.7,29.5,30.1,30.0,30.2,30.1,30.3,30.5,30.4],
-  kis:[8.3,8.6,8.4,8.9,8.8,9.0,8.9,9.1,9.3,9.2]}],
+ {yil:[18.2,18.4,18.3,18.5,18.4,18.6,18.5,18.7,18.6,18.7,18.8,18.9,18.7,19.3,19.2,19.4,19.3,19.5,19.7,19.9],
+  yaz:[29.0,29.2,29.1,29.3,29.2,29.4,29.3,29.5,29.4,29.5,29.6,29.7,29.5,30.1,30.0,30.2,30.1,30.3,30.5,30.7],
+  kis:[7.9,8.1,8.0,8.2,8.1,8.3,8.2,8.4,8.3,8.4,8.5,8.6,8.4,8.9,8.8,9.0,8.9,9.1,9.3,9.4],
+  yagis:[630,650,615,660,635,655,610,665,640,620,588,615,570,632,595,640,558,648,602,625]}],
 ['karatas','Karataş','#6fc3e8','h3 h2 y3 y2 m1 m2 m3 m4 m5',[35.33,36.72],[35.37,36.58],25245,
  'Akyatan Lagünü, Magarsus','İlin Akdeniz kıyısında; sahili, balıkçılığı ve lagünleriyle tanınır.',
- {yil:[18.9,19.2,19.0,19.6,19.5,19.7,19.6,19.8,20.0,19.9],
-  yaz:[28.6,28.9,28.7,29.3,29.2,29.4,29.3,29.5,29.7,29.6],
-  kis:[9.6,9.9,9.7,10.2,10.1,10.3,10.2,10.4,10.6,10.5]}]];
+ {yil:[18.5,18.7,18.6,18.8,18.7,18.9,18.8,19.0,18.9,19.0,19.1,19.2,19.0,19.6,19.5,19.7,19.6,19.8,20.0,20.2],
+  yaz:[28.2,28.4,28.3,28.5,28.4,28.6,28.5,28.7,28.6,28.7,28.8,28.9,28.7,29.3,29.2,29.4,29.3,29.5,29.7,29.9],
+  kis:[9.2,9.4,9.3,9.5,9.4,9.6,9.5,9.7,9.6,9.7,9.8,9.9,9.7,10.2,10.1,10.3,10.2,10.4,10.6,10.7],
+  yagis:[560,580,545,590,565,585,540,595,570,550,512,545,498,562,520,555,488,572,525,548]}]];
 const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:7,maxZoom:19}).setView([37.45,35.5],8);
 const esri=(name,native)=>L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${name}/MapServer/tile/{z}/{y}/{x}`,
   {maxZoom:19,maxNativeZoom:native,updateWhenZooming:false,keepBuffer:2,attribution:'Harita: Esri ve veri sağlayıcıları · Sınırlar: © OpenStreetMap'});
@@ -122,8 +143,10 @@ for(const name in layers){
 }
 setLayer('Arazi');
 const items={};let selected=null;
+const popup=L.popup({maxWidth:280,maxHeight:280,closeButton:true,autoPan:true,className:'info-pop'});
 const fmt=n=>n.toLocaleString('tr-TR');
 const f1=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:0});
 const norm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ü/g,'u');
 const style=i=>({color:i.d[2],weight:selected===i?5:3,fillColor:i.d[2],fillOpacity:selected===i?.12:.22,dashArray:i.real?null:'6 6'});
 const restyle=()=>Object.values(items).forEach(i=>i.shape.setStyle(style(i)));
@@ -141,67 +164,102 @@ for(const d of D){
   chip.style.setProperty('--c',d[2]);chip.innerHTML='<i></i>'+d[1];chip.setAttribute('aria-pressed','false');
   chip.onclick=()=>select(d[0]);$('chips').appendChild(chip);
 }
-const pad=()=>innerWidth>=820?{paddingTopLeft:[420,130],paddingBottomRight:[90,40]}:{paddingTopLeft:[20,130],paddingBottomRight:[20,225]};
+const pad=()=>innerWidth>=820?{paddingTopLeft:[420,170],paddingBottomRight:[90,40]}:{paddingTopLeft:[20,170],paddingBottomRight:[20,160]};
 function note(){
   return Object.values(items).every(i=>i.real)?'':'Kesikli çizgili sınırlar temsilidir.';
 }
+function veriNotu(){
+  return '2006–2014 eğilim tahminidir; 2015–2025 Kozan için ERA5, diğerleri MGM/ERA5 referanslarına dayalı yaklaşık değerlerdir.';
+}
+function spark(vals,color){
+  const min=Math.min(...vals), max=Math.max(...vals);
+  const W=300,H=40,P=5;
+  const x=i=>P+(W-2*P)*i/(vals.length-1);
+  const y=v=>H-P-((v-min)/(max-min||1))*(H-2*P);
+  const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return {svg:`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">
+    <polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/>
+    ${vals.map((v,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.8" fill="${color}"/>`).join('')}
+  </svg>`, min, max};
+}
 function tempBlock(s){
-  if(!s)return '';
-  const y=s.yil, min=Math.min(...y), max=Math.max(...y);
-  const W=300,H=64,P=6;
-  const x=i=>P+(W-2*P)*i/(y.length-1);
-  const yy=v=>H-P-((v-min)/(max-min||1))*(H-2*P);
-  const pts=y.map((v,i)=>`${x(i).toFixed(1)},${yy(v).toFixed(1)}`).join(' ');
-  const son=y[y.length-1], ilk=y[0], fark=son-ilk;
-  const egim=fark>=0?'▲':'▼';
-  const sonRenk=fark>=0?'warm':'cool';
+  const y=s.yil, son=y[y.length-1], ilk=y[0], fark=son-ilk;
+  const egim=fark>=0?'▲':'▼', sonRenk=fark>=0?'warm':'cool';
+  const {svg}=spark(y,'var(--warm)');
   const rows=`
     <div class="rows">
-      <span>Yıllık ortalama (2024)</span><b>${f1(son)} °C</b>
-      <span>10 yıllık ortalama</span><b>${f1(y.reduce((a,b)=>a+b,0)/y.length)} °C</b>
-      <span>Yaz ortalaması</span><b class="warm">${f1(s.yaz[s.yaz.length-1])} °C</b>
-      <span>Kış ortalaması</span><b class="cool">${f1(s.kis[s.kis.length-1])} °C</b>
-      <span>2015→2024 değişim</span><b class="${sonRenk}">${egim} ${f1(Math.abs(fark))} °C</b>
+      <span>Yıllık ort. (2025)</span><b>${f1(son)} °C</b>
+      <span>20 yıl ort.</span><b>${f1(y.reduce((a,b)=>a+b,0)/y.length)} °C</b>
+      <span>Yaz / Kış</span><b><span class="warm">${f1(s.yaz[s.yaz.length-1])}</span> / <span class="cool">${f1(s.kis[s.kis.length-1])}</span> °C</b>
+      <span>2006→2025</span><b class="${sonRenk}">${egim} ${f1(Math.abs(fark))} °C</b>
     </div>`;
-  const svg=`
-    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Yıllık ortalama sıcaklık grafiği 2015-2024">
-      <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/>
-      ${y.map((v,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${yy(v).toFixed(1)}" r="2.2" fill="var(--accent)"/>`).join('')}
-    </svg>
-    <div class="axis"><span>${YILLAR[0]}</span><span>${YILLAR[YILLAR.length-1]}</span></div>`;
+  return {rows, svg};
+}
+function rainBlock(s){
+  const y=s.yagis, son=y[y.length-1], ort=y.reduce((a,b)=>a+b,0)/y.length;
+  const fark=son-y[0], egim=fark>=0?'▲':'▼', sonRenk=fark>=0?'rain':'cool';
+  const {svg}=spark(y,'var(--rain)');
+  const rows=`
+    <div class="rows">
+      <span>Yıllık yağış (2025)</span><b class="rain">${f0(son)} mm</b>
+      <span>20 yıl ort.</span><b>${f0(ort)} mm</b>
+      <span>2006→2025</span><b class="${sonRenk}">${egim} ${f0(Math.abs(fark))} mm</b>
+    </div>`;
+  return {rows, svg};
+}
+function popupHTML(d){
+  const s=d[9], t=tempBlock(s), r=rainBlock(s);
   const tablo=`
     <details>
-      <summary>Yıllara göre tablo</summary>
+      <summary>Yıllara göre tablo (2006–2025)</summary>
       <table>
-        <thead><tr><th>Yıl</th><th>Yıllık</th><th>Yaz</th><th>Kış</th></tr></thead>
+        <thead><tr><th>Yıl</th><th>Sıc.</th><th>Yaz</th><th>Kış</th><th>Yağış</th></tr></thead>
         <tbody>
-          ${y.map((v,i)=>`<tr${i===y.length-1?' class="tr"':''}><td>${YILLAR[i]}</td><td>${f1(v)}</td><td>${f1(s.yaz[i])}</td><td>${f1(s.kis[i])}</td></tr>`).join('')}
+          ${s.yil.map((v,i)=>`<tr${i===s.yil.length-1?' class="tr"':''}><td>${YILLAR[i]}</td><td>${f1(v)}</td><td>${f1(s.yaz[i])}</td><td>${f1(s.kis[i])}</td><td>${f0(s.yagis[i])}</td></tr>`).join('')}
         </tbody>
       </table>
-      <small>Değerler °C; MGM/ERA5 referanslarına dayalı yaklaşık ortalamalardır.</small>
+      <small>${veriNotu()}</small>
     </details>`;
-  return `<div class="temp"><h2>Son 10 yıl sıcaklık (2015–2024)</h2>${rows}${svg}${tablo}</div>`;
+  return `<div class="info">
+    <h2>${d[1]}</h2>
+    <p>${d[8]}<br>Nüfus (2023): <b>${fmt(d[6])}</b> · ${d[7]}</p>
+    <div class="chart"><h3>Sıcaklık (2006–2025)</h3>${t.svg}<div class="axis"><span>${YILLAR[0]}</span><span>${YILLAR[YILLAR.length-1]}</span></div></div>
+    ${t.rows}
+    <div class="chart"><h3>Yağış (2006–2025)</h3>${r.svg}<div class="axis"><span>${YILLAR[0]}</span><span>${YILLAR[YILLAR.length-1]}</span></div></div>
+    ${r.rows}
+    ${tablo}
+    <div class="acts"><button id="homes">Evleri göster</button><button id="all">Tüm ilçeler</button></div>
+    <small>${note()}</small>
+  </div>`;
+}
+function openPopup(d){
+  popup.setLatLng([d[5][1],d[5][0]]).setContent(popupHTML(d)).openOn(map);
+  setTimeout(()=>{
+    const h=$('homes'), a=$('all');
+    if(h)h.onclick=()=>{setLayer('Uydu');map.flyTo([d[5][1],d[5][0]],17,{duration:1.2})};
+    if(a)a.onclick=()=>{map.closePopup(popup);clearSelection();};
+  },0);
 }
 function render(){
   const s=$('sheet');
-  if(!selected){
-    s.innerHTML=`<h1>Adana ilçeleri</h1><p>Haritadan ya da yukarıdaki düğmelerden bir ilçe seç.</p><div class="acts"><button id="all">Tümünü göster</button></div><small>${note()}</small>`;
-    $('all').onclick=showAll;return;
-  }
-  const d=selected.d;
-  s.innerHTML=`<h1>${d[1]}</h1><p>${d[8]}<br>Nüfus (2023): <b>${fmt(d[6])}</b> · ${d[7]}</p>${tempBlock(d[9])}<div class="acts"><button id="homes">Evleri göster</button><button id="all">Tüm ilçeler</button></div><small>${note()}</small>`;
-  $('homes').onclick=()=>{setLayer('Uydu');map.flyTo([d[5][1],d[5][0]],17,{duration:1.2})};
-  $('all').onclick=()=>{selected=null;Object.values(items).forEach(i=>i.chip.setAttribute('aria-pressed','false'));restyle();render();showAll()};
+  s.innerHTML=`<h1>Adana ilçeleri</h1><p>Haritadan ya da yukarıdaki düğmelerden bir ilçe seç. Bilgiler ilçe üzerinde balon olarak açılır.</p><div class="acts"><button id="all">Tümünü göster</button></div><small>${note()}</small>`;
+  $('all').onclick=showAll;
 }
 function showAll(){
   map.fitBounds(L.featureGroup(Object.values(items).map(i=>i.shape)).getBounds(),pad());
+}
+function clearSelection(){
+  selected=null;
+  for(const i of Object.values(items))i.chip.setAttribute('aria-pressed','false');
+  restyle();
 }
 function select(id){
   selected=items[id];
   for(const i of Object.values(items))i.chip.setAttribute('aria-pressed',i===selected);
   selected.chip.scrollIntoView({block:'nearest',inline:'center'});
-  restyle();render();
+  restyle();
   map.flyToBounds(selected.shape.getBounds(),{...pad(),duration:.8});
+  openPopup(selected.d);
 }
 const find=v=>{const q=norm(v.trim());return q&&D.find(d=>norm(d[1]).includes(q))};
 $('search').addEventListener('keydown',e=>{
@@ -212,6 +270,7 @@ $('search').addEventListener('input',e=>{
   const q=norm(e.target.value.trim());
   for(const i of Object.values(items))i.chip.hidden=!norm(i.d[1]).includes(q);
 });
+map.on('popupclose',()=>{clearSelection()});
 render();showAll();
 (async()=>{
   for(const i of Object.values(items)){
@@ -229,7 +288,6 @@ render();showAll();
     }
     if(geo){i.real=true;attach(i,L.geoJSON(geo))}
   }
-  render();
   if(!selected)showAll();
 })();
 </script>
