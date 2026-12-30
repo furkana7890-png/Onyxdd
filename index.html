@@ -25,7 +25,7 @@ button{cursor:pointer;touch-action:manipulation}
 .chips button{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 5px #0003;font-weight:600}
 .chips i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chips button[aria-pressed="true"]{background:var(--fg);color:var(--card)}
-.chips button[data-nodata="1"]{opacity:.75;font-style:italic}
+.chips button[data-nodata="1"]{opacity:.9;font-style:italic}
 .layers{right:12px;bottom:calc(160px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:14px}
 .layers button{border:0;background:none;padding:7px 10px;border-radius:9px;font-weight:600;font-size:12px}
 .layers button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
@@ -36,7 +36,6 @@ button{cursor:pointer;touch-action:manipulation}
 .sheet .acts button{border:0;border-radius:99px;padding:6px 10px;background:var(--accent);color:var(--on);font-weight:600;font-size:11px}
 .sheet small{display:block;margin-top:5px;color:var(--muted);font-size:10px}
 .tip{font-weight:700}
-/* Popup: biraz küçültüldü */
 .leaflet-popup-content-wrapper{border-radius:14px}
 .leaflet-popup-content{margin:8px 10px;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);line-height:1.4;max-width:310px}
 .info h2{font-size:14px;margin:0 0 2px}
@@ -49,7 +48,7 @@ button{cursor:pointer;touch-action:manipulation}
 .info .rain{color:var(--rain)}
 .info .chart{margin:5px 0 0}
 .info .chart h3{font-size:10px;margin:0 0 2px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
-.info svg{display:block;width:100%;height:96px}
+.info svg{display:block;width:100%;height:170px}
 .info .axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .info .legend{display:flex;gap:10px;font-size:11px;color:var(--muted);margin:2px 0 4px}
 .info .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
@@ -71,8 +70,82 @@ button{cursor:pointer;touch-action:manipulation}
 .info .audio-note{font-size:11px;color:var(--muted);margin-top:4px}
 .media-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--card);border:1.5px solid var(--accent);border-radius:99px;padding:3px 7px;box-shadow:0 2px 6px #0004;font-size:14px;line-height:1;cursor:pointer;user-select:none}
 .media-badge:hover{transform:scale(1.08)}
-.extra-tip{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--muted)!important;font-weight:600!important;font-size:11px!important;box-shadow:0 1px 4px #0003!important;padding:2px 7px!important;border-radius:99px!important;opacity:.85!important}
+.extra-tip{background:rgba(255,255,255,.92)!important;border:1px solid var(--line)!important;color:#14261f!important;font-weight:700!important;font-size:11px!important;box-shadow:0 2px 6px #0004!important;padding:3px 8px!important;border-radius:99px!important;opacity:1!important}
 .extra-tip::before{display:none!important}
+@media (prefers-color-scheme:dark){
+  .extra-tip{background:rgba(23,36,31,.92)!important;color:#e8f1ec!important;border-color:#2a3b34!important}
+}
+
+/* Sol menü butonu */
+.menu-btn{
+  position:fixed;z-index:1200;
+  left:0; top:50%; transform:translateY(-50%);
+  width:38px; height:56px;
+  border:1px solid var(--line); border-left:none;
+  border-radius:0 12px 12px 0;
+  background:var(--card); color:var(--fg);
+  box-shadow:0 2px 10px #0004;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px; line-height:1;
+  cursor:pointer;
+}
+.menu-btn:hover{background:var(--accent);color:var(--on);border-color:var(--accent)}
+
+/* Sol menü paneli */
+.menu-backdrop{
+  position:fixed;inset:0;z-index:1100;
+  background:#0008;opacity:0;pointer-events:none;
+  transition:opacity .2s ease;
+}
+.menu-backdrop.open{opacity:1;pointer-events:auto}
+.side-panel{
+  position:fixed;z-index:1150;
+  left:0;top:0;bottom:0;width:min(320px,85vw);
+  background:var(--card);border-right:1px solid var(--line);
+  box-shadow:4px 0 18px #0005;
+  transform:translateX(-100%);
+  transition:transform .25s ease;
+  display:flex;flex-direction:column;
+}
+.side-panel.open{transform:translateX(0)}
+.sp-head{
+  padding:14px 16px 10px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.sp-head h2{margin:0;font-size:15px;font-weight:800}
+.sp-close{
+  border:0;background:transparent;font-size:20px;line-height:1;
+  width:32px;height:32px;border-radius:8px;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+}
+.sp-close:hover{background:var(--line);color:var(--fg)}
+.sp-sub{
+  padding:6px 16px 8px;font-size:11px;color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+.sp-list{list-style:none;margin:0;padding:8px 8px 16px;overflow-y:auto;flex:1}
+.sp-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 8px;border-radius:10px;cursor:pointer;
+}
+.sp-item:hover{background:var(--line)}
+.sp-item .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.sp-item .nm{flex:1;font-weight:600;font-size:13px}
+.sp-item .wx{
+  display:flex;flex-direction:column;align-items:flex-end;
+  font-size:11px;color:var(--muted);line-height:1.25;
+  min-width:80px;
+}
+.sp-item .wx b{color:var(--fg);font-size:13px;font-variant-numeric:tabular-nums}
+.sp-item .ic{font-size:16px;line-height:1}
+.sp-note{
+  padding:8px 16px;font-size:10px;color:var(--muted);
+  border-top:1px solid var(--line);
+}
+.sp-loader{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 @media (min-width:820px){.layers{bottom:30px}.sheet{right:auto;width:380px;max-height:30%}}
 </style>
 </head>
@@ -82,7 +155,7 @@ button{cursor:pointer;touch-action:manipulation}
   <header class="head">
     <h1>
       <img class="head-logo" src="logo.png" alt="" aria-hidden="true">
-      Adana'nın İklim Hafızası: Halk Meteorolojisi Işığında Etkileşimli İklim Değişikliği Haritası
+      Geleneksel bilgiden bilimsel verilere: Adananın etkileşimli iklim değişikliği haritası
     </h1>
     <p>6 ilçe · 20 yıllık sıcaklık, yağış ve iklim değişikliği izleri</p>
   </header>
@@ -91,6 +164,19 @@ button{cursor:pointer;touch-action:manipulation}
 </div>
 <div class="float layers" id="layers"></div>
 <section class="float sheet" id="sheet" aria-live="polite"></section>
+
+<button class="menu-btn" id="menuBtn" aria-label="Menüyü aç" aria-controls="sidePanel" aria-expanded="false">☰</button>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="side-panel" id="sidePanel" aria-hidden="true">
+  <div class="sp-head">
+    <h2>Hava Durumu</h2>
+    <button class="sp-close" id="spClose" aria-label="Menüyü kapat">✕</button>
+  </div>
+  <div class="sp-sub">15 ilçe · Anlık sıcaklık, nem, rüzgâr</div>
+  <ul class="sp-list" id="wxList"></ul>
+  <div class="sp-note" id="wxNote">Veriler Open-Meteo'dan yükleniyor…</div>
+</aside>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -206,23 +292,22 @@ for(const d of D){
     .on('click',ev=>{L.DomEvent.stop(ev);openMediaPopup(d[0]);});
   i.badge=badge;
 }
-/* Diğer 9 ilçe: soluk renkler, düz çizgi, dolgu */
 const D2=[
- ['saimbeyli','Saimbeyli','#cfe6f5',[36.12,37.98]],
- ['feke','Feke','#d3e9c9',[35.90,37.82]],
- ['pozanti','Pozantı','#f0e6b8',[34.87,37.62]],
- ['imamoglu','İmamoğlu','#d3e9c9',[35.72,37.22]],
- ['ceyhan','Ceyhan','#f3cfd6',[35.82,37.02]],
- ['cukurova','Çukurova','#d3e9c9',[35.10,37.02]],
- ['seyhan','Seyhan','#f3cfd6',[35.10,36.88]],
- ['yuregir','Yüreğir','#cfe6f5',[35.50,36.85]],
- ['yumurtalik','Yumurtalık','#d3e9c9',[35.72,36.70]]
+ ['saimbeyli','Saimbeyli','#7fd4f0',[36.12,37.98]],
+ ['feke','Feke','#8fd96b',[35.90,37.82]],
+ ['pozanti','Pozantı','#f4e06a',[34.87,37.62]],
+ ['imamoglu','İmamoğlu','#8fd96b',[35.72,37.22]],
+ ['ceyhan','Ceyhan','#f7a5b8',[35.82,37.02]],
+ ['cukurova','Çukurova','#8fd96b',[35.10,37.02]],
+ ['seyhan','Seyhan','#f7a5b8',[35.10,36.88]],
+ ['yuregir','Yüreğir','#7fd4f0',[35.50,36.85]],
+ ['yumurtalik','Yumurtalık','#8fd96b',[35.72,36.70]]
 ];
 const extraGroup=L.layerGroup().addTo(map);
 for(const [id,ad,renk,merkez] of D2){
   const pts=V2[id].map(p=>[p[1],p[0]]);
   const poly=L.polygon(pts,{
-    color:renk,weight:2,opacity:.8,fillColor:renk,fillOpacity:.18,smoothFactor:0.8
+    color:renk,weight:2.5,opacity:1,fillColor:renk,fillOpacity:.22,smoothFactor:0.8
   }).addTo(extraGroup);
   poly.bindTooltip(ad,{permanent:true,direction:'center',className:'tip extra-tip'});
   poly.on('click',e=>{L.DomEvent.stop(e);poly.openTooltip();});
@@ -239,36 +324,61 @@ function note(){
   return Object.values(items).every(i=>i.real)?'':'Kesikli çizgili sınırlar temsilidir.';
 }
 function veriNotu(){
-  return '2006–2014 eğilim tahminidir; 2015–2025 Kozan için ERA5, diğerleri MGM/ERA5 referanslarına dayalı yaklaşık değerlerdir.';
+  return '2006–2014 eğilim tahminidir; 2015–2025 Kozan için ERA5, diğerleri MGM/ERA5 referanslarına dayalı yaklaşık değerlerdir. Kozan\'da 2014→2015 sıçraması (15,0→17,2 °C) tahminden ERA5 verisine geçişten kaynaklanır, gerçek ısınma olarak okunmamalıdır.';
 }
 function reduceMin(a){return a.reduce((m,v)=>v<m?v:m,a[0])}
 function reduceMax(a){return a.reduce((m,v)=>v>m?v:m,a[0])}
+
+/* Çift eksenli sütun grafiği */
 function barChart(s){
-  const W=250,H=96,P=12;
+  const W=320,H=170,P=26,T=10,R=30;
   const n=s.yil.length;
-  const slot=(W-2*P)/n;
-  const tw=Math.max(2.2,(slot-1.4)*0.45);
+  const slot=(W-2*P-R)/n;
+  const bw=Math.max(2.2,slot*0.42);
+  const gap=Math.max(1,slot*0.08);
+  const base=T+(H-T-P);
   const tmin=reduceMin(s.yil), tmax=reduceMax(s.yil);
-  const rmax=reduceMax(s.yagis);
-  const tx=i=>P+i*slot+slot*0.06;
-  const rx=i=>P+i*slot+slot*0.06+tw+1.2;
-  const ty=v=>H-P-((v-tmin)/(tmax-tmin||1))*(H-2*P);
-  const ry=v=>H-P-(v/(rmax||1))*(H-2*P);
+  const tSpan=(tmax-tmin)||1;
+  const rmax=reduceMax(s.yagis)||1;
+  const yOf=v=>T+(H-T-P)*(1-v);
+  const tyT=v=>yOf((v-tmin)/tSpan);
+  const tyR=v=>yOf(v/rmax);
+  let grid='';
+  const ticks=4;
+  for(let k=0;k<=ticks;k++){
+    const f=k/ticks;
+    const y=T+(H-T-P)*(1-f);
+    grid+=`<line x1="${P}" x2="${W-R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="0.6"/>`;
+    const tv=(tmin+tSpan*f);
+    const rv=(rmax*f);
+    grid+=`<text x="${P-4}" y="${(y+2.5).toFixed(1)}" font-size="7" text-anchor="end" fill="var(--warm)">${tv.toFixed(1)}</text>`;
+    grid+=`<text x="${W-R+4}" y="${(y+2.5).toFixed(1)}" font-size="7" text-anchor="start" fill="var(--rain)">${Math.round(rv)}</text>`;
+  }
   let bars='';
   for(let i=0;i<n;i++){
-    const hT=Math.max(0,H-P-ty(s.yil[i])), hR=Math.max(0,H-P-ry(s.yagis[i]));
-    bars+=`<rect x="${tx(i).toFixed(1)}" y="${ty(s.yil[i]).toFixed(1)}" width="${tw.toFixed(1)}" height="${hT.toFixed(1)}" fill="var(--warm)" opacity="0.92" shape-rendering="crispEdges"/>`;
-    bars+=`<rect x="${rx(i).toFixed(1)}" y="${ry(s.yagis[i]).toFixed(1)}" width="${tw.toFixed(1)}" height="${hR.toFixed(1)}" fill="var(--rain)" opacity="0.88" shape-rendering="crispEdges"/>`;
+    const x0=P+i*slot+slot*0.12;
+    const yT=tyT(s.yil[i]), yR=tyR(s.yagis[i]);
+    const hT=Math.max(0,base-yT), hR=Math.max(0,base-yR);
+    const son=(i===n-1);
+    bars+=`<rect x="${x0.toFixed(1)}" y="${yT.toFixed(1)}" width="${bw.toFixed(1)}" height="${hT.toFixed(1)}" fill="var(--warm)" opacity="${son?1:.9}" shape-rendering="crispEdges"/>`;
+    bars+=`<rect x="${(x0+bw+gap).toFixed(1)}" y="${yR.toFixed(1)}" width="${bw.toFixed(1)}" height="${hR.toFixed(1)}" fill="var(--rain)" opacity="${son?1:.9}" shape-rendering="crispEdges"/>`;
+    if(i%2===0 || son){
+      bars+=`<text x="${(x0+bw+gap/2).toFixed(1)}" y="${(H-P+9).toFixed(1)}" font-size="5.5" text-anchor="middle" fill="var(--muted)">${YILLAR[i]}</text>`;
+    }
+    if(son){
+      bars+=`<text x="${(x0+bw/2).toFixed(1)}" y="${(yT-2).toFixed(1)}" font-size="6" text-anchor="middle" fill="var(--warm)" font-weight="700">${f1(s.yil[i])}</text>`;
+      bars+=`<text x="${(x0+bw+gap+bw/2).toFixed(1)}" y="${(yR-2).toFixed(1)}" font-size="6" text-anchor="middle" fill="var(--rain)" font-weight="700">${f0(s.yagis[i])}</text>`;
+    }
   }
-  let grid='';
-  for(let f=0;f<=1;f+=0.25){
-    const gy=(P+f*(H-2*P)).toFixed(1);
-    grid+=`<line x1="${P}" x2="${W-P}" y1="${gy}" y2="${gy}" stroke="var(--line)" stroke-width="0.5"/>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sıcaklık ve yağış sütun grafiği 2006-2025" shape-rendering="optimizeSpeed">${grid}${bars}</svg>
-  <div class="axis"><span>${YILLAR[0]}</span><span>${YILLAR[YILLAR.length-1]}</span></div>
-  <div class="legend"><span class="t"><i></i>Sıcaklık (°C)</span><span class="r"><i></i>Yağış (mm)</span></div>`;
+  const lx=W-R+2, ly=T+14;
+  const legend=`
+    <rect x="${lx}" y="${ly}" width="6" height="6" fill="var(--warm)"/>
+    <text x="${lx+9}" y="${ly+6}" font-size="7" fill="var(--fg)">Sıcaklık</text>
+    <rect x="${lx}" y="${ly+11}" width="6" height="6" fill="var(--rain)"/>
+    <text x="${lx+9}" y="${ly+17}" font-size="7" fill="var(--fg)">Yağış</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sıcaklık ve yağış sütun grafiği 2006-2025" shape-rendering="optimizeSpeed">${grid}${bars}${legend}</svg>`;
 }
+
 function tempBlock(s){
   const y=s.yil, son=y[y.length-1], ilk=y[0], fark=son-ilk;
   const egim=fark>=0?'▲':'▼', sonRenk=fark>=0?'warm':'cool';
@@ -381,23 +491,144 @@ $('search').addEventListener('input',e=>{
 });
 map.on('popupclose',()=>{clearSelection()});
 render();showAll();
+
+/* ===== Sol menü + canlı hava durumu ===== */
+const WX_ALL=[
+ ...Object.values(items).map(i=>({id:i.d[0],ad:i.d[1],renk:i.d[2],lat:i.d[5][1],lon:i.d[5][0]})),
+ ...D2.map(([id,ad,renk,merkez])=>({id,ad,renk,lat:merkez[1],lon:merkez[0]}))
+];
+
+function wmoIcon(code){
+  if(code===0)return '☀️';
+  if(code<=2)return '🌤️';
+  if(code===3)return '☁️';
+  if(code<=48)return '🌫️';
+  if(code<=57)return '🌦️';
+  if(code<=67)return '🌧️';
+  if(code<=77)return '🌨️';
+  if(code<=82)return '🌧️';
+  if(code<=86)return '🌨️';
+  if(code<=99)return '⛈️';
+  return '🌡️';
+}
+function wmoText(code){
+  if(code===0)return 'Açık';
+  if(code<=2)return 'Az bulutlu';
+  if(code===3)return 'Kapalı';
+  if(code<=48)return 'Sisli';
+  if(code<=57)return 'Çisenti';
+  if(code<=67)return 'Yağmurlu';
+  if(code<=77)return 'Karlı';
+  if(code<=82)return 'Sağanak';
+  if(code<=86)return 'Kar sağanak';
+  if(code<=99)return 'Fırtına';
+  return '—';
+}
+
+const wxList=$('wxList'), wxNote=$('wxNote');
+const wxRows={};
+for(const w of WX_ALL){
+  const li=document.createElement('li');
+  li.className='sp-item';
+  li.innerHTML=`
+    <span class="dot" style="background:${w.renk}"></span>
+    <span class="nm">${w.ad}</span>
+    <span class="wx" data-w="${w.id}">
+      <span><span class="ic">⏳</span> <b>—</b></span>
+      <span>—</span>
+    </span>`;
+  li.onclick=()=>{
+    closeMenu();
+    if(items[w.id]){select(w.id)}
+    else{map.flyTo([w.lat,w.lon],11,{duration:.8})}
+  };
+  wxList.appendChild(li);
+  wxRows[w.id]=li.querySelector('.wx');
+}
+
+function openMenu(){ $('sidePanel').classList.add('open'); $('menuBackdrop').classList.add('open'); $('sidePanel').setAttribute('aria-hidden','false'); $('menuBtn').setAttribute('aria-expanded','true'); }
+function closeMenu(){ $('sidePanel').classList.remove('open'); $('menuBackdrop').classList.remove('open'); $('sidePanel').setAttribute('aria-hidden','true'); $('menuBtn').setAttribute('aria-expanded','false'); }
+$('menuBtn').onclick=openMenu;
+$('spClose').onclick=closeMenu;
+$('menuBackdrop').onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+async function fetchWX(){
+  let ok=0, fail=0;
+  for(const w of WX_ALL){
+    try{
+      const url=`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`;
+      const r=await fetch(url);
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      const c=j.current||{};
+      const t=typeof c.temperature_2m==='number'?c.temperature_2m:null;
+      const ap=typeof c.apparent_temperature==='number'?c.apparent_temperature:null;
+      const hm=typeof c.relative_humidity_2m==='number'?c.relative_humidity_2m:null;
+      const wd=typeof c.wind_speed_10m==='number'?c.wind_speed_10m:null;
+      const code=typeof c.weather_code==='number'?c.weather_code:null;
+      const el=wxRows[w.id];
+      el.innerHTML=`
+        <span><span class="ic">${wmoIcon(code)}</span> <b>${t!==null?f1(t)+'°':'-'}</b></span>
+        <span>${wmoText(code)}${ap!==null?' · H:'+f1(ap)+'°':''}</span>
+        <span>${hm!==null?'💧'+Math.round(hm)+'%':''}${wd!==null?' 💨'+Math.round(wd)+' km/s':''}</span>`;
+      ok++;
+    }catch(err){
+      const el=wxRows[w.id];
+      el.innerHTML=`<span><span class="ic">⚠️</span> <b>—</b></span><span>Alınamadı</span>`;
+      fail++;
+    }
+    await new Promise(ok=>setTimeout(ok,120));
+  }
+  wxNote.textContent=`${ok} ilçe güncel${fail?` · ${fail} alınamadı`:''} · Kaynak: Open-Meteo`;
+}
+fetchWX();
+
 (async()=>{
-  for(const i of Object.values(items)){
-    const key='sinir-'+i.d[0];let geo=null;
+  const eski=extraGroup.getLayers();
+  const list=[
+    ...Object.values(items).map(i=>({id:i.d[0],ad:i.d[1],i})),
+    ...D2.map(([id,ad,renk],n)=>({id,ad,renk,shape:eski[n]}))
+  ];
+  const shapeOf=x=>x.i?x.i.shape:x.shape;
+  for(const x of list){
+    shapeOf(x).setStyle({dashArray:'6 6'});
+    if(!x.i){
+      const chip=[...$('chips').children].find(c=>c.textContent===x.ad);
+      chip.onclick=()=>{map.fitBounds(x.shape.getBounds(),pad());x.shape.openTooltip();};
+    }
+  }
+  async function getir(ad){
+    const q=encodeURIComponent(`${ad}, Adana, Türkiye`);
+    const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&polygon_geojson=1&polygon_threshold=0.001&limit=10&q=${q}`);
+    if(!r.ok)throw new Error(r.status);
+    const hit=(await r.json()).find(h=>
+      h.category==='boundary'&&h.type==='administrative'&&
+      h.place_rank>=10&&h.place_rank<=14&&
+      norm(h.name||'')===norm(ad)&&/Polygon/.test(h.geojson?.type));
+    return hit?hit.geojson:null;
+  }
+  let eksik=0;
+  for(const x of list){
+    const key='sinir2-'+x.id;let geo=null;
     try{geo=JSON.parse(localStorage.getItem(key))}catch{}
     if(!geo){
-      try{
-        const q=encodeURIComponent(`${i.d[1]}, Adana, Türkiye`);
-        const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&polygon_geojson=1&polygon_threshold=0.001&limit=5&q=${q}`);
-        const hit=(await r.json()).find(x=>x.category==='boundary'&&/Polygon/.test(x.geojson?.type));
-        geo=hit&&hit.geojson;
-        if(geo)try{localStorage.setItem(key,JSON.stringify(geo))}catch{}
-      }catch{}
+      try{geo=await getir(x.ad)}catch(e){console.warn(x.ad,e)}
+      if(geo)try{localStorage.setItem(key,JSON.stringify(geo))}catch{}
       await new Promise(ok=>setTimeout(ok,1100));
     }
-    if(geo){i.real=true;attach(i,L.geoJSON(geo))}
+    if(!geo){eksik++;continue}
+    if(x.i){x.i.real=true;attach(x.i,L.geoJSON(geo));}
+    else{
+      extraGroup.removeLayer(x.shape);
+      x.shape=L.geoJSON(geo,{style:{color:x.renk,weight:2.5,fillColor:x.renk,fillOpacity:.22}}).addTo(extraGroup);
+      x.shape.bindTooltip(x.ad,{permanent:true,direction:'center',className:'tip extra-tip'});
+    }
   }
-  if(!selected)showAll();
+  map.eachLayer(l=>{if(l instanceof L.CircleMarker)l.bringToFront()});
+  const not=$('sheet').querySelector('small');
+  if(not)not.textContent=eksik?`${eksik} ilçenin gerçek sınırı yüklenemedi; kesikli çizgiler temsilidir.`:'';
+  if(!selected)map.fitBounds(L.featureGroup(list.map(shapeOf)).getBounds(),pad());
 })();
 </script>
 </body>
